@@ -1,2 +1,67 @@
 @import "tailwindcss";
 @import "flag-icons/css/flag-icons.min.css";
+
+:root {
+  --surface-page: #f4f1ec;
+  --surface-card: #ffffff;
+  --ink-primary: #171717;
+  --ink-muted: #525252;
+  --accent-osu: #c8195b;
+  --accent-osu-hover: #a6144b;
+  --tile-correct: #1f7a38;
+  --tile-partial: #b45309;
+  --tile-incorrect: #c92a2a;
+}
+
+@layer base {
+  body {
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="option"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-osu);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes tile-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-tile-reveal {
+  opacity: 0;
+  animation: tile-reveal 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tile-reveal {
+    opacity: 1;
+    animation: none;
+  }
+}
