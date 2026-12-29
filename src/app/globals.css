@@ -4,11 +4,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-literata), Georgia, serif;
-  --font-serif: var(--font-literata), Georgia, serif;
+  --font-sans: 'Torus', var(--font-torus-fallback), system-ui, sans-serif;
+  --font-title: 'Proxima Nova', var(--font-proxima-fallback), system-ui, sans-serif;
 }
 
 :root {
+  color-scheme: light;
   --surface-page: #f4f1ec;
   --surface-card: #ffffff;
   --ink-primary: #111111;
@@ -18,13 +19,20 @@
   --tile-correct: #16a34a;
   --tile-partial: #e68a00;
   --tile-incorrect: #dc2626;
+  --scrollbar-track: #ece8e0;
+  --scrollbar-thumb: #b5afa3;
+  --scrollbar-thumb-hover: #827b6e;
 }
 
 .dark {
+  color-scheme: dark;
   --surface-page: #121215;
   --surface-card: #1c1c21;
   --ink-primary: #f5f5f5;
   --ink-muted: #d4d4d8;
+  --scrollbar-track: #16161a;
+  --scrollbar-thumb: #3a3a44;
+  --scrollbar-thumb-hover: #565666;
 }
 
 @layer base {
@@ -54,6 +62,39 @@
   :focus-visible {
     outline: 2px solid var(--accent-osu);
     outline-offset: 2px;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 1px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
   }
 }
 

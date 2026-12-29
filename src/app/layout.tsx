@@ -1,10 +1,18 @@
 import type { Metadata } from 'next';
-import { Literata } from 'next/font/google';
+import { Montserrat, Nunito } from 'next/font/google';
 import './globals.css';
 
-const literata = Literata({
+const torusFallback = Nunito({
   subsets: ['latin'],
-  variable: '--font-literata',
+  weight: ['400', '500', '600', '700', '800', '900'],
+  variable: '--font-torus-fallback',
+  display: 'swap',
+});
+
+const proximaFallback = Montserrat({
+  subsets: ['latin'],
+  weight: ['700', '800', '900'],
+  variable: '--font-proxima-fallback',
   display: 'swap',
 });
 
@@ -22,7 +30,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={literata.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${torusFallback.variable} ${proximaFallback.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

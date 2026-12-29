@@ -166,7 +166,7 @@ export function SearchBar({
     <div ref={containerRef} className="relative mx-auto w-full max-w-md">
       <label
         htmlFor={inputId}
-        className="mb-1.5 block text-sm font-bold text-neutral-950 dark:text-neutral-100"
+        className="sr-only"
       >
         Guess an osu! player
       </label>
@@ -185,11 +185,7 @@ export function SearchBar({
           aria-controls={listboxId}
           aria-autocomplete="list"
           aria-activedescendant={activeOptionId}
-          placeholder={
-            disabled
-              ? 'Game finished for today'
-              : "Type an osu! player's name..."
-          }
+          placeholder={disabled ? 'Game finished for today' : 'Guess an osu! player'}
           onFocus={() => {
             if (!isLocked) {
               setIsOpen(true);
@@ -202,7 +198,7 @@ export function SearchBar({
             }
           }}
           onKeyDown={handleKeyDown}
-          className="min-h-[46px] w-full rounded-lg border-2 border-neutral-950 bg-white px-4 py-2.5 text-base text-neutral-950 placeholder:text-neutral-800/80 transition-colors hover:border-neutral-800 disabled:border-neutral-400 disabled:bg-neutral-200/70 disabled:text-neutral-950 dark:border-neutral-400 dark:bg-[#1c1c21] dark:text-neutral-50 dark:placeholder:text-neutral-400 dark:hover:border-neutral-200 dark:disabled:border-neutral-700 dark:disabled:bg-neutral-900 dark:disabled:text-neutral-400"
+          className="min-h-[46px] w-full rounded-[1px] border-2 border-neutral-950 bg-white px-4 py-2.5 text-base text-neutral-950 placeholder:text-neutral-800/80 transition-colors hover:border-neutral-800 focus:border-[#e00076] focus:outline-none focus-visible:border-[#e00076] focus-visible:outline-none disabled:border-neutral-400 disabled:bg-neutral-200/70 disabled:text-neutral-950 dark:border-neutral-400 dark:bg-[#1c1c21] dark:text-neutral-50 dark:placeholder:text-neutral-400 dark:hover:border-neutral-200 dark:focus:border-[#ff4da6] dark:focus-visible:border-[#ff4da6] dark:disabled:border-neutral-700 dark:disabled:bg-neutral-900 dark:disabled:text-neutral-400"
         />
 
         {query && !isLocked && (
@@ -213,7 +209,7 @@ export function SearchBar({
               setQuery('');
               inputRef.current?.focus();
             }}
-            className="absolute right-1.5 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-sm font-bold text-neutral-950 hover:bg-neutral-100 active:bg-neutral-200 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:active:bg-neutral-700"
+            className="absolute right-1.5 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[1px] text-sm font-bold text-neutral-950 hover:bg-neutral-100 active:bg-neutral-200 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:active:bg-neutral-700"
           >
             <span aria-hidden="true">×</span>
           </button>
@@ -221,7 +217,7 @@ export function SearchBar({
       </div>
 
       {isOpen && !isLocked && (
-        <div className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-lg border-2 border-neutral-950 bg-white shadow-lg dark:border-neutral-400 dark:bg-[#1c1c21]">
+        <div className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-[1px] border-2 border-neutral-950 bg-white shadow-lg dark:border-neutral-400 dark:bg-[#1c1c21]">
           {isLoading ? (
             <div
               role="status"
@@ -277,7 +273,7 @@ export function SearchBar({
                         width={40}
                         height={40}
                         sizes="40px"
-                        className="h-10 w-10 shrink-0 rounded-md border border-neutral-300 object-cover dark:border-neutral-700"
+                        className="h-10 w-10 shrink-0 rounded-[1px] border border-neutral-300 object-cover dark:border-neutral-700"
                       />
                       <span className="min-w-0 flex-1 truncate text-sm font-bold text-neutral-950 dark:text-neutral-50">
                         {player.username}

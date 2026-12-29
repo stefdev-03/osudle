@@ -47,7 +47,7 @@ export function GuessRow({ guess, animate = true }: GuessRowProps) {
         aria-label={`Player avatar for ${player.username}`}
         style={animate ? { animationDelay: '0ms' } : undefined}
         className={[
-          'relative aspect-square min-h-[84px] w-full overflow-hidden rounded-lg border-2 border-neutral-950 bg-neutral-200 dark:border-neutral-300 dark:bg-neutral-800',
+          'relative aspect-square min-h-[84px] w-full overflow-hidden rounded-[1px] border-2 border-neutral-950 bg-neutral-200 dark:border-white dark:bg-neutral-800',
           animate ? 'animate-tile-reveal' : '',
         ].join(' ')}
       >
@@ -80,7 +80,7 @@ export function GuessRow({ guess, animate = true }: GuessRowProps) {
       >
         <span
           aria-hidden="true"
-          className={`${flagClass} rounded-xs text-2xl shadow-xs`}
+          className={`${flagClass} rounded-[1px] text-2xl shadow-xs`}
         />
         <span className="whitespace-nowrap text-xs tracking-wide">{player.countryCode}</span>
       </ResultTile>

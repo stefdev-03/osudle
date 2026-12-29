@@ -13,9 +13,9 @@ export interface ResultTileProps {
 }
 
 const STATUS_BG: Record<CellStatus, string> = {
-  correct: 'bg-[#16a34a] border-[#117a37]',
-  partial: 'bg-[#e68a00] border-[#b86d00]',
-  incorrect: 'bg-[#dc2626] border-[#a81818]',
+  correct: 'bg-[#16a34a]',
+  partial: 'bg-[#e68a00]',
+  incorrect: 'bg-[#dc2626]',
 };
 
 export function ResultTile({
@@ -34,7 +34,7 @@ export function ResultTile({
       aria-label={ariaLabel}
       style={animate ? { animationDelay: `${revealIndex * 120}ms` } : undefined}
       className={[
-        'relative flex aspect-square min-h-[84px] w-full items-center justify-center overflow-hidden rounded-lg border-2 px-1.5 py-2 text-center text-white select-none',
+        'relative flex aspect-square min-h-[84px] w-full items-center justify-center overflow-hidden rounded-[1px] border-2 border-neutral-950 px-1.5 py-2 text-center text-white select-none dark:border-white',
         STATUS_BG[status],
         animate ? 'animate-tile-reveal' : '',
       ].join(' ')}

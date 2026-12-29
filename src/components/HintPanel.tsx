@@ -24,9 +24,9 @@ export function HintPanel({
   return (
     <section
       aria-label="Attempts and playstyle hint"
-      className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-xl border border-neutral-900 bg-white px-4 py-2 dark:border-neutral-700 dark:bg-[#1c1c21]"
+      className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-3"
     >
-      <div className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap">
+      <div className="flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[1px] border border-neutral-900 bg-white px-4 py-2 dark:border-neutral-700 dark:bg-[#1c1c21]">
         <span className="text-sm font-semibold text-neutral-950 dark:text-neutral-200">
           Attempts:
         </span>
@@ -35,36 +35,62 @@ export function HintPanel({
         </span>
       </div>
 
-      <span
-        aria-hidden="true"
-        className="hidden h-5 w-px bg-neutral-300 sm:block dark:bg-neutral-700"
-      />
-
-      <div className="flex shrink-0 items-center">
-        {hintRevealed && hintText ? (
-          <div className="flex items-baseline gap-1.5 whitespace-nowrap text-sm">
-            <span className="font-semibold text-neutral-950 dark:text-neutral-200">
-              Playstyle:
-            </span>
-            <span className="font-bold text-neutral-950 dark:text-white">
-              {hintText}
-            </span>
-          </div>
-        ) : hintUnlocked ? (
-          <button
-            type="button"
-            onClick={onRevealHint}
-            className="min-h-[44px] whitespace-nowrap rounded-lg border-2 border-neutral-950 bg-white px-3.5 py-2 text-sm font-bold text-neutral-950 transition-colors hover:bg-neutral-950 hover:text-white active:bg-neutral-800 dark:border-neutral-300 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-100 dark:hover:text-neutral-950"
+      {hintRevealed && hintText ? (
+        <div className="flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-[1px] border border-neutral-900 bg-white px-4 py-2 text-sm dark:border-neutral-700 dark:bg-[#1c1c21]">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="h-4 w-4 shrink-0 text-[#e00076] dark:text-[#ff4da6]"
           >
-            Show Hint
-          </button>
-        ) : (
-          <p className="whitespace-nowrap text-xs font-semibold text-neutral-900 dark:text-neutral-300">
-            Playstyle hint unlocks in {guessesUntilHint}{' '}
-            {guessesUntilHint === 1 ? 'guess' : 'guesses'}
-          </p>
-        )}
-      </div>
+            <path d="M17 10h-1V7a4 4 0 0 0-7.87-1 .75.75 0 0 0 1.46.36A2.5 2.5 0 0 1 14.5 7v3H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Z" />
+          </svg>
+          <span className="font-semibold text-neutral-950 dark:text-neutral-200">
+            Playstyle:
+          </span>
+          <span className="font-bold text-neutral-950 dark:text-white">
+            {hintText}
+          </span>
+        </div>
+      ) : hintUnlocked ? (
+        <button
+          type="button"
+          onClick={onRevealHint}
+          aria-label="Reveal playstyle hint"
+          title="Reveal playstyle hint"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[1px] border-2 border-[#e00076] bg-white text-[#e00076] transition-colors hover:bg-[#e00076] hover:text-white active:bg-[#c20066] dark:border-[#ff4da6] dark:bg-[#1c1c21] dark:text-[#ff4da6] dark:hover:bg-[#e00076] dark:hover:text-white dark:active:bg-[#c20066]"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="h-5 w-5"
+          >
+            <path d="M17 10h-1V7a4 4 0 0 0-7.87-1 .75.75 0 0 0 1.46.36A2.5 2.5 0 0 1 14.5 7v3H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Z" />
+          </svg>
+        </button>
+      ) : (
+        <button
+          type="button"
+          disabled
+          aria-label={`Playstyle hint locked. Unlocks in ${guessesUntilHint} ${guessesUntilHint === 1 ? 'guess' : 'guesses'}.`}
+          title={`Unlocks in ${guessesUntilHint} ${guessesUntilHint === 1 ? 'guess' : 'guesses'}`}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[1px] border border-neutral-400 bg-neutral-100 text-[#525252] dark:border-neutral-700 dark:bg-[#1c1c21] dark:text-[#a1a1aa]"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="h-5 w-5"
+          >
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3.5 8V7a3.5 3.5 0 1 1 7 0v3h-7Z"
+            />
+          </svg>
+        </button>
+      )}
     </section>
   );
 }
