@@ -1,29 +1,28 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-
-const THEME_STORAGE_KEY = 'osudle-theme';
-const THEME_EVENT = 'osudle-theme-change';
-
-function subscribe(callback: () => void) {
-  window.addEventListener(THEME_EVENT, callback);
-  window.addEventListener('storage', callback);
-  return () => {
-    window.removeEventListener(THEME_EVENT, callback);
-    window.removeEventListener('storage', callback);
-  };
-}
-
-function getSnapshot(): boolean {
-  return document.documentElement.classList.contains('dark');
-}
-
-function getServerSnapshot(): boolean {
-  return false;
-}
+import {
+  getReducedMotionServerSnapshot,
+  getReducedMotionSnapshot,
+  getThemeServerSnapshot,
+  getThemeSnapshot,
+  setReducedMotionPreference,
+  setThemePreference,
+  subscribeReducedMotion,
+  subscribeTheme,
+} from '@/lib/preferences';
 
 export function SettingsButton() {
-  const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const isDark = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot,
+  );
+  const isReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot,
+  );
   const [isOpen, setIsOpen] = useState(false);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -87,17 +86,11 @@ export function SettingsButton() {
   }, [isOpen]);
 
   function handleToggleTheme() {
-    const nextIsDark = !isDark;
-    document.documentElement.classList.toggle('dark', nextIsDark);
-    try {
-      window.localStorage.setItem(
-        THEME_STORAGE_KEY,
-        nextIsDark ? 'dark' : 'light',
-      );
-    } catch {
-      // Ignore storage write failures (e.g. private browsing).
-    }
-    window.dispatchEvent(new Event(THEME_EVENT));
+    setThemePreference(!isDark);
+  }
+
+  function handleToggleReducedMotion() {
+    setReducedMotionPreference(!isReducedMotion);
   }
 
   return (
@@ -140,9 +133,9 @@ export function SettingsButton() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="settings-modal-title"
-            className="w-full max-w-[336px] overflow-hidden rounded-[1px] border-2 border-neutral-950 bg-white shadow-xl dark:bg-[#1c1c21]"
+            className="w-full max-w-[336px] overflow-hidden rounded-md border-2 border-neutral-950 bg-white shadow-xl dark:bg-[#1c1c21]"
           >
-            <div className="flex items-center justify-between border-b-2 border-neutral-950 bg-[#e00076] px-0.5">
+            <div className="flex items-center justify-between border-b-2 border-neutral-950 bg-[#e6007a] px-0.5">
               <span aria-hidden="true" className="h-11 w-11 shrink-0" />
               <h2
                 id="settings-modal-title"
@@ -154,7 +147,7 @@ export function SettingsButton() {
                 type="button"
                 aria-label="Close settings"
                 onClick={() => setIsOpen(false)}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[1px] text-white transition-colors hover:bg-[#c20066] active:bg-[#a30056] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm text-white transition-colors hover:bg-[#cc006b] active:bg-[#b3005e] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
               >
                 <svg
                   aria-hidden="true"
@@ -172,8 +165,8 @@ export function SettingsButton() {
               </button>
             </div>
 
-            <div className="px-4 py-3.5 sm:px-5">
-              <div className="flex items-center justify-between gap-3">
+            <div className="divide-y divide-neutral-200 px-4 py-2 sm:px-5 dark:divide-neutral-800">
+              <div className="flex items-center justify-between gap-3 py-2">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <svg
                     aria-hidden="true"
@@ -204,13 +197,71 @@ export function SettingsButton() {
                     aria-hidden="true"
                     className={`relative inline-flex h-7 w-13 items-center rounded-full p-1 transition-colors ${
                       isDark
-                        ? 'bg-[#e00076] hover:bg-[#c20066]'
+                        ? 'bg-[#e6007a] hover:bg-[#cc006b]'
                         : 'bg-[#827b6e] hover:bg-[#6f695d] dark:bg-[#71717a] dark:hover:bg-[#82828c]'
                     }`}
                   >
                     <span
                       className={`h-5 w-5 rounded-full bg-white shadow-xs motion-safe:transition-transform motion-safe:duration-150 ${
                         isDark ? 'translate-x-6' : 'translate-x-0'
+                      }`}
+                    />
+                  </span>
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between gap-3 py-2">
+                <div className="flex min-w-0 items-start gap-2.5">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.25"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-neutral-950 dark:text-neutral-100"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M10 9v6" />
+                    <path d="M14 9v6" />
+                  </svg>
+                  <div className="min-w-0">
+                    <span
+                      id="setting-reduced-motion-label"
+                      className="block text-sm font-bold text-neutral-950 dark:text-neutral-50"
+                    >
+                      Reduced motion
+                    </span>
+                    <span
+                      id="setting-reduced-motion-desc"
+                      className="block text-xs font-medium text-neutral-700 dark:text-neutral-300"
+                    >
+                      Stops background and tile animations
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={isReducedMotion}
+                  aria-labelledby="setting-reduced-motion-label"
+                  aria-describedby="setting-reduced-motion-desc"
+                  onClick={handleToggleReducedMotion}
+                  className="flex min-h-[44px] shrink-0 items-center rounded-full px-0.5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`relative inline-flex h-7 w-13 items-center rounded-full p-1 transition-colors ${
+                      isReducedMotion
+                        ? 'bg-[#e6007a] hover:bg-[#cc006b]'
+                        : 'bg-[#827b6e] hover:bg-[#6f695d] dark:bg-[#71717a] dark:hover:bg-[#82828c]'
+                    }`}
+                  >
+                    <span
+                      className={`h-5 w-5 rounded-full bg-white shadow-xs motion-safe:transition-transform motion-safe:duration-150 ${
+                        isReducedMotion ? 'translate-x-6' : 'translate-x-0'
                       }`}
                     />
                   </span>

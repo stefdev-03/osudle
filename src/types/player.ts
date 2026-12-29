@@ -1,4 +1,4 @@
-export type Device = 'Tablet' | 'Mouse' | 'Keyboard' | 'Keypad' | 'Touchscreen';
+export type Device = 'Tablet' | 'Mouse' | 'Keyboard' | 'Touchscreen';
 
 export interface OsuPlayer {
   id: string;
@@ -8,10 +8,9 @@ export interface OsuPlayer {
   countryCode: string;
   countryName: string;
   devices: Device[];
-  age: number;
+  topPlayPp: number;
   peakRank: number;
-  activeFrom: number;
-  activeTo: number | null;
+  registeredYear: number;
   playstyle: string;
 }
 
@@ -27,17 +26,16 @@ export interface PlayerPreview {
 export interface EvaluatedGuess {
   player: Omit<OsuPlayer, 'aliases' | 'playstyle'>;
   statuses: {
-    username: CellStatus;
     flag: CellStatus;
     devices: CellStatus;
-    age: CellStatus;
+    topPlayPp: CellStatus;
     peakRank: CellStatus;
-    yearsActive: CellStatus;
+    registeredYear: CellStatus;
   };
   directions: {
-    age: CellDirection;
+    topPlayPp: CellDirection;
     peakRank: CellDirection;
-    yearsActive: CellDirection;
+    registeredYear: CellDirection;
   };
 }
 

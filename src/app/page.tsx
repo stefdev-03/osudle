@@ -1,16 +1,20 @@
+import { HelpButton } from '@/components/HelpButton';
 import { OsudleGame } from '@/components/OsudleGame';
 import { SettingsButton } from '@/components/SettingsButton';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="relative z-10 flex min-h-screen flex-col">
       <header className="px-4 pt-6 pb-2">
         <div className="mx-auto flex max-w-5xl items-center justify-center gap-3">
-          <span aria-hidden="true" className="h-11 w-11 shrink-0" />
+          <span aria-hidden="true" className="h-11 w-[92px] shrink-0" />
           <h1 className="font-title text-3xl font-black tracking-tight text-neutral-950 sm:text-4xl dark:text-neutral-50">
-            osu<span className="text-[#e00076]">!</span>dle
+            osu<span className="text-[#ff007f] dark:text-[#ff2a93]">!</span>dle
           </h1>
-          <SettingsButton />
+          <div className="flex items-center gap-1">
+            <SettingsButton />
+            <HelpButton />
+          </div>
         </div>
       </header>
 

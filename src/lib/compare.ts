@@ -24,17 +24,20 @@ function compareDevices(guess: Device[], target: Device[]): CellStatus {
   return 'incorrect';
 }
 
-function compareAge(
-  guessAge: number,
-  targetAge: number,
+const TOP_PLAY_PP_CLOSE_THRESHOLD = 100;
+
+function compareTopPlayPp(
+  guessPp: number,
+  targetPp: number,
 ): { status: CellStatus; direction: CellDirection } {
-  if (guessAge === targetAge) {
+  if (guessPp === targetPp) {
     return { status: 'correct', direction: 'none' };
   }
-  return {
-    status: 'incorrect',
-    direction: targetAge > guessAge ? 'higher' : 'lower',
-  };
+  const direction: CellDirection = targetPp > guessPp ? 'higher' : 'lower';
+  if (Math.abs(targetPp - guessPp) <= TOP_PLAY_PP_CLOSE_THRESHOLD) {
+    return { status: 'partial', direction };
+  }
+  return { status: 'incorrect', direction };
 }
 
 function comparePeakRank(
@@ -50,21 +53,16 @@ function comparePeakRank(
   };
 }
 
-function compareYearsActive(
-  guessFrom: number,
-  guessTo: number | null,
-  targetFrom: number,
-  targetTo: number | null,
+function compareRegisteredYear(
+  guessYear: number,
+  targetYear: number,
 ): { status: CellStatus; direction: CellDirection } {
-  if (guessFrom === targetFrom) {
-    if (guessTo === targetTo) {
-      return { status: 'correct', direction: 'none' };
-    }
-    return { status: 'partial', direction: 'none' };
+  if (guessYear === targetYear) {
+    return { status: 'correct', direction: 'none' };
   }
   return {
     status: 'incorrect',
-    direction: targetFrom > guessFrom ? 'higher' : 'lower',
+    direction: targetYear > guessYear ? 'higher' : 'lower',
   };
 }
 
@@ -76,29 +74,26 @@ export function evaluateGuess(
   void _aliases;
   void _playstyle;
 
-  const age = compareAge(guess.age, target.age);
+  const topPlayPp = compareTopPlayPp(guess.topPlayPp, target.topPlayPp);
   const peakRank = comparePeakRank(guess.peakRank, target.peakRank);
-  const yearsActive = compareYearsActive(
-    guess.activeFrom,
-    guess.activeTo,
-    target.activeFrom,
-    target.activeTo,
+  const registeredYear = compareRegisteredYear(
+    guess.registeredYear,
+    target.registeredYear,
   );
 
   return {
     player: publicPlayer,
     statuses: {
-      username: guess.id === target.id ? 'correct' : 'incorrect',
       flag: guess.countryCode === target.countryCode ? 'correct' : 'incorrect',
       devices: compareDevices(guess.devices, target.devices),
-      age: age.status,
+      topPlayPp: topPlayPp.status,
       peakRank: peakRank.status,
-      yearsActive: yearsActive.status,
+      registeredYear: registeredYear.status,
     },
     directions: {
-      age: age.direction,
+      topPlayPp: topPlayPp.direction,
       peakRank: peakRank.direction,
-      yearsActive: yearsActive.direction,
+      registeredYear: registeredYear.direction,
     },
   };
 }

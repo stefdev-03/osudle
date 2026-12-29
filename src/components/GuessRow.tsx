@@ -21,73 +21,55 @@ function directionWord(direction: CellDirection, higherLabel: string, lowerLabel
   return '';
 }
 
-function formatYearsActive(activeFrom: number, activeTo: number | null): string {
-  if (activeTo === null) {
-    return `${activeFrom}–Present`;
-  }
-  if (activeTo === activeFrom) {
-    return `${activeFrom}`;
-  }
-  return `${activeFrom}–${activeTo}`;
-}
-
 export function GuessRow({ guess, animate = true }: GuessRowProps) {
   const { player, statuses, directions } = guess;
-  const yearsText = formatYearsActive(player.activeFrom, player.activeTo);
   const devicesText = player.devices.join(', ');
   const flagClass = `fi fi-${player.countryCode.toLowerCase()}`;
 
   return (
     <div
       role="row"
-      className="grid grid-cols-7 gap-2.5 px-3 py-2"
+      className="grid grid-cols-6 gap-2.5 px-3 py-2"
     >
       <div
         role="cell"
-        aria-label={`Player avatar for ${player.username}`}
+        aria-label={`Player ${player.username}`}
+        title={player.username}
         style={animate ? { animationDelay: '0ms' } : undefined}
         className={[
-          'relative aspect-square min-h-[84px] w-full overflow-hidden rounded-[1px] border-2 border-neutral-950 bg-neutral-200 dark:border-white dark:bg-neutral-800',
+          'relative aspect-square min-h-[84px] w-full overflow-hidden rounded-sm border-2 border-neutral-950 bg-neutral-200 dark:border-white dark:bg-neutral-800',
           animate ? 'animate-tile-reveal' : '',
         ].join(' ')}
       >
         <Image
           src={player.avatarUrl}
           alt={player.username}
-          width={120}
-          height={120}
-          sizes="110px"
+          width={140}
+          height={140}
+          sizes="140px"
           className="h-full w-full object-cover"
         />
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate bg-neutral-950/85 px-1.5 py-0.5 text-center text-xs font-bold text-white">
+          {player.username}
+        </span>
       </div>
 
       <ResultTile
-        status={statuses.username}
-        revealIndex={1}
-        animate={animate}
-        ariaLabel={`Username ${player.username}: ${statusWord(statuses.username)}`}
-      >
-        <span className="w-full truncate whitespace-nowrap text-xs sm:text-sm">
-          {player.username}
-        </span>
-      </ResultTile>
-
-      <ResultTile
         status={statuses.flag}
-        revealIndex={2}
+        revealIndex={1}
         animate={animate}
         ariaLabel={`Country ${player.countryName} (${player.countryCode}): ${statusWord(statuses.flag)}`}
       >
         <span
           aria-hidden="true"
-          className={`${flagClass} rounded-[1px] text-2xl shadow-xs`}
+          className={`${flagClass} rounded-xs text-2xl shadow-[0_2px_6px_rgba(0,0,0,0.45)]`}
         />
         <span className="whitespace-nowrap text-xs tracking-wide">{player.countryCode}</span>
       </ResultTile>
 
       <ResultTile
         status={statuses.devices}
-        revealIndex={3}
+        revealIndex={2}
         animate={animate}
         ariaLabel={`Devices ${devicesText}: ${statusWord(statuses.devices)}`}
       >
@@ -97,19 +79,21 @@ export function GuessRow({ guess, animate = true }: GuessRowProps) {
       </ResultTile>
 
       <ResultTile
-        status={statuses.age}
-        direction={directions.age}
-        revealIndex={4}
+        status={statuses.topPlayPp}
+        direction={directions.topPlayPp}
+        revealIndex={3}
         animate={animate}
-        ariaLabel={`Age ${player.age}: ${statusWord(statuses.age)}${directionWord(directions.age, 'older', 'younger')}`}
+        ariaLabel={`Top play ${player.topPlayPp}pp: ${statusWord(statuses.topPlayPp)}${directionWord(directions.topPlayPp, 'higher pp', 'lower pp')}`}
       >
-        <span className="whitespace-nowrap text-lg sm:text-xl">{player.age}</span>
+        <span className="whitespace-nowrap text-sm tabular-nums sm:text-base">
+          {player.topPlayPp}pp
+        </span>
       </ResultTile>
 
       <ResultTile
         status={statuses.peakRank}
         direction={directions.peakRank}
-        revealIndex={5}
+        revealIndex={4}
         animate={animate}
         ariaLabel={`Peak rank #${player.peakRank}: ${statusWord(statuses.peakRank)}${directionWord(directions.peakRank, 'higher rank (closer to #1)', 'lower rank')}`}
       >
@@ -117,14 +101,14 @@ export function GuessRow({ guess, animate = true }: GuessRowProps) {
       </ResultTile>
 
       <ResultTile
-        status={statuses.yearsActive}
-        direction={directions.yearsActive}
-        revealIndex={6}
+        status={statuses.registeredYear}
+        direction={directions.registeredYear}
+        revealIndex={5}
         animate={animate}
-        ariaLabel={`Years active ${yearsText}: ${statusWord(statuses.yearsActive)}${directionWord(directions.yearsActive, 'started later', 'started earlier')}`}
+        ariaLabel={`Registered account ${player.registeredYear}: ${statusWord(statuses.registeredYear)}${directionWord(directions.registeredYear, 'registered in a later year', 'registered in an earlier year')}`}
       >
-        <span className="w-full whitespace-nowrap text-[11px] sm:text-xs">
-          {yearsText}
+        <span className="whitespace-nowrap text-base tabular-nums sm:text-lg">
+          {player.registeredYear}
         </span>
       </ResultTile>
     </div>

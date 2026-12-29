@@ -10,30 +10,29 @@ export interface GuessTableProps {
 
 const COLUMNS = [
   'Player',
-  'Username',
   'Flag',
   'Devices',
-  'Age',
+  'Top Play',
   'Peak Rank',
-  'Years Active',
+  'Registered Account',
 ] as const;
 
 export function GuessTable({ guesses, latestGuessId }: GuessTableProps) {
   return (
     <section aria-label="Guess results" className="w-full">
-      <div className="relative rounded-[1px] border border-neutral-900 bg-white/75 dark:border-neutral-700 dark:bg-[#1c1c21]/85">
-        <div className="overflow-x-auto rounded-[1px]">
-          <div role="table" aria-label="Player guesses" className="min-w-[820px]">
+      <div className="relative rounded-md border border-neutral-900 bg-white/75 dark:border-neutral-700 dark:bg-[#1c1c21]/85">
+        <div className="overflow-x-auto rounded-md">
+          <div role="table" aria-label="Player guesses" className="min-w-[720px]">
             <div
               role="rowgroup"
-              className="rounded-t-[1px] bg-white/90 backdrop-blur-sm dark:bg-[#23232a]/90"
+              className="rounded-t-md bg-white/90 backdrop-blur-sm dark:bg-[#23232a]/90"
             >
-              <div role="row" className="grid grid-cols-7 gap-2.5 px-3 py-3">
+              <div role="row" className="grid grid-cols-6 items-end gap-2.5 px-3 py-3">
                 {COLUMNS.map((label) => (
                   <div
                     key={label}
                     role="columnheader"
-                    className="whitespace-nowrap border-b-2 border-neutral-950 pb-1.5 text-center text-sm font-bold text-neutral-950 dark:border-neutral-200 dark:text-neutral-50"
+                    className="border-b-2 border-neutral-950 pb-1.5 text-center text-sm leading-tight font-bold text-neutral-950 dark:border-neutral-200 dark:text-neutral-50"
                   >
                     {label}
                   </div>

@@ -16,7 +16,7 @@ import type {
   StoredGameState,
 } from '@/types/player';
 
-const STORAGE_SCHEMA_VERSION = 3;
+const STORAGE_SCHEMA_VERSION = 7;
 
 function storageKeyForDate(date: string): string {
   return `osudle-${date}`;
@@ -219,7 +219,7 @@ export function OsudleGame() {
     return (
       <div
         role="status"
-        className="mx-auto w-fit max-w-full rounded-[1px] border border-neutral-900 bg-white px-5 py-4 text-center text-sm font-semibold text-neutral-950 dark:border-neutral-700 dark:bg-[#1c1c21] dark:text-neutral-100"
+        className="mx-auto w-fit max-w-full rounded-sm border border-neutral-900 bg-white px-5 py-4 text-center text-sm font-semibold text-neutral-950 dark:border-neutral-700 dark:bg-[#1c1c21] dark:text-neutral-100"
       >
         Loading today&apos;s osu!dle...
       </div>
@@ -230,7 +230,7 @@ export function OsudleGame() {
     return (
       <div
         role="alert"
-        className="mx-auto flex w-fit max-w-full flex-col items-center gap-3 rounded-[1px] border border-red-700 bg-white px-5 py-4 text-center dark:border-red-500 dark:bg-[#1c1c21]"
+        className="mx-auto flex w-fit max-w-full flex-col items-center gap-3 rounded-sm border border-red-700 bg-white px-5 py-4 text-center dark:border-red-500 dark:bg-[#1c1c21]"
       >
         <p className="text-sm font-semibold text-red-700 dark:text-red-300">
           {metaError ?? 'Could not initialize the game.'}
@@ -238,7 +238,7 @@ export function OsudleGame() {
         <button
           type="button"
           onClick={handleRetryMeta}
-          className="min-h-[44px] whitespace-nowrap rounded-[1px] border-2 border-neutral-950 bg-white px-4 py-2 text-sm font-bold text-neutral-950 transition-colors hover:bg-neutral-950 hover:text-white active:bg-neutral-800 dark:border-neutral-300 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-100 dark:hover:text-neutral-950"
+          className="min-h-[44px] whitespace-nowrap rounded-sm border-2 border-neutral-950 bg-white px-4 py-2 text-sm font-bold text-neutral-950 transition-colors hover:bg-neutral-950 hover:text-white active:bg-neutral-800 dark:border-neutral-300 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-100 dark:hover:text-neutral-950"
         >
           Retry
         </button>
@@ -251,13 +251,6 @@ export function OsudleGame() {
   return (
     <>
       <div className="flex flex-col gap-4">
-        <SearchBar
-          excludedIds={excludedIds}
-          disabled={status !== 'playing'}
-          isSubmitting={isSubmitting}
-          onSelectPlayer={handleSelectPlayer}
-        />
-
         <HintPanel
           attemptsUsed={guesses.length}
           maxAttempts={meta.maxAttempts}
@@ -268,17 +261,24 @@ export function OsudleGame() {
           onRevealHint={handleRevealHint}
         />
 
+        <SearchBar
+          excludedIds={excludedIds}
+          disabled={status !== 'playing'}
+          isSubmitting={isSubmitting}
+          onSelectPlayer={handleSelectPlayer}
+        />
+
         {submitError && (
           <div
             role="alert"
-            className="mx-auto flex w-fit max-w-full items-center gap-3 rounded-[1px] border border-red-700 bg-red-50 px-4 py-2 text-sm font-semibold text-red-900 dark:border-red-700 dark:bg-red-950/60 dark:text-red-200"
+            className="mx-auto flex w-fit max-w-full items-center gap-3 rounded-sm border border-red-700 bg-red-50 px-4 py-2 text-sm font-semibold text-red-900 dark:border-red-700 dark:bg-red-950/60 dark:text-red-200"
           >
             <span>{submitError}</span>
             <button
               type="button"
               aria-label="Dismiss error"
               onClick={() => setSubmitError(null)}
-              className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[1px] font-bold text-red-900 hover:bg-red-100 dark:text-red-200 dark:hover:bg-red-900/50"
+              className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-sm font-bold text-red-900 hover:bg-red-100 dark:text-red-200 dark:hover:bg-red-900/50"
             >
               <span aria-hidden="true">×</span>
             </button>
@@ -286,7 +286,7 @@ export function OsudleGame() {
         )}
 
         {status !== 'playing' && targetReveal && (
-          <div className="mx-auto flex w-fit max-w-full items-center justify-center gap-4 rounded-[1px] border-2 border-neutral-950 bg-white px-3.5 py-2 dark:border-neutral-400 dark:bg-[#1c1c21]">
+          <div className="mx-auto flex w-fit max-w-full items-center justify-center gap-4 rounded-sm border-2 border-neutral-950 bg-white px-3.5 py-2 dark:border-neutral-400 dark:bg-[#1c1c21]">
             <p className="whitespace-nowrap text-sm font-bold text-neutral-950 dark:text-neutral-50">
               {status === 'won'
                 ? `Solved in ${guesses.length} / ${meta.maxAttempts} tries.`
@@ -295,7 +295,7 @@ export function OsudleGame() {
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="min-h-[44px] shrink-0 whitespace-nowrap rounded-[1px] bg-[#e00076] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#c20066] active:bg-[#a30056]"
+              className="min-h-[44px] shrink-0 whitespace-nowrap rounded-sm bg-[#e6007a] px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-[#cc006b] active:bg-[#b3005e]"
             >
               View Results
             </button>
@@ -307,18 +307,18 @@ export function OsudleGame() {
 
       <section
         aria-label="Color and arrow legend"
-        className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-[1px] border border-neutral-900 bg-white px-4 py-2.5 text-xs font-semibold text-neutral-950 dark:border-neutral-700 dark:bg-[#1c1c21] dark:text-neutral-100"
+        className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-md border border-neutral-900 bg-white px-4 py-2.5 text-xs font-semibold text-neutral-950 dark:border-neutral-700 dark:bg-[#1c1c21] dark:text-neutral-100"
       >
         <span className="flex items-center gap-1.5 whitespace-nowrap">
-          <span aria-hidden="true" className="h-3.5 w-3.5 rounded-[1px] bg-[#16a34a]" />
+          <span aria-hidden="true" className="h-3.5 w-3.5 rounded-xs bg-[#16a34a]" />
           Exact
         </span>
         <span className="flex items-center gap-1.5 whitespace-nowrap">
-          <span aria-hidden="true" className="h-3.5 w-3.5 rounded-[1px] bg-[#e68a00]" />
+          <span aria-hidden="true" className="h-3.5 w-3.5 rounded-xs bg-[#e68a00]" />
           Partial
         </span>
         <span className="flex items-center gap-1.5 whitespace-nowrap">
-          <span aria-hidden="true" className="h-3.5 w-3.5 rounded-[1px] bg-[#dc2626]" />
+          <span aria-hidden="true" className="h-3.5 w-3.5 rounded-xs bg-[#dc2626]" />
           Incorrect
         </span>
         <span className="flex items-center gap-1.5 whitespace-nowrap text-neutral-950 dark:text-neutral-100">

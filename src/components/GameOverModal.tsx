@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CellStatus, EvaluatedGuess, OsuPlayer } from '@/types/player';
 
 export interface GameOverModalProps {
@@ -31,12 +31,11 @@ function buildShareText(
   const chronological = [...guesses].reverse();
   const rows = chronological.map((g) =>
     [
-      statusToSquare(g.statuses.username),
       statusToSquare(g.statuses.flag),
       statusToSquare(g.statuses.devices),
-      statusToSquare(g.statuses.age),
+      statusToSquare(g.statuses.topPlayPp),
       statusToSquare(g.statuses.peakRank),
-      statusToSquare(g.statuses.yearsActive),
+      statusToSquare(g.statuses.registeredYear),
     ].join(''),
   );
 
@@ -72,6 +71,22 @@ export function GameOverModal({
   const [countdown, setCountdown] = useState(() => formatUtcCountdown(Date.now()));
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const shareButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    shareButtonRef.current?.focus();
+
+    return () => {
+      previousFocusRef.current?.focus();
+    };
+  }, [isOpen]);
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -89,7 +104,37 @@ export function GameOverModal({
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
+        event.preventDefault();
         onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey) {
+        if (
+          document.activeElement === first ||
+          !dialogRef.current.contains(document.activeElement)
+        ) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (
+        document.activeElement === last ||
+        !dialogRef.current.contains(document.activeElement)
+      ) {
+        event.preventDefault();
+        first.focus();
       }
     }
 
@@ -115,6 +160,10 @@ export function GameOverModal({
   }
 
   const flagClass = `fi fi-${target.countryCode.toLowerCase()}`;
+  const statusSummary =
+    status === 'won'
+      ? `Solved in ${guesses.length} of ${maxAttempts} tries`
+      : `Out of attempts (${maxAttempts}/${maxAttempts})`;
 
   return (
     <div
@@ -126,87 +175,88 @@ export function GameOverModal({
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="gameover-modal-title"
-        className="w-full max-w-md rounded-[1px] border-2 border-neutral-950 bg-white p-5 shadow-xl sm:p-6 dark:border-neutral-400 dark:bg-[#1c1c21]"
+        aria-describedby="gameover-modal-status"
+        className="relative w-full max-w-[380px] rounded-md border-2 border-neutral-950 bg-white px-5 pt-5 pb-6 shadow-xl sm:px-6 sm:pt-6 dark:border-neutral-400 dark:bg-[#1c1c21]"
       >
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h2
-              id="gameover-modal-title"
-              className="text-xl font-extrabold text-neutral-950 dark:text-neutral-50"
-            >
-              {status === 'won' ? "You found today's player" : 'Out of attempts'}
-            </h2>
-            <p className="mt-1 text-sm font-medium text-neutral-900 dark:text-neutral-300">
-              {status === 'won'
-                ? `Solved in ${guesses.length} of ${maxAttempts} ${guesses.length === 1 ? 'try' : 'tries'}.`
-                : `You used all ${maxAttempts} attempts for ${date}.`}
-            </p>
-          </div>
+        <button
+          type="button"
+          aria-label="Close results dialog"
+          onClick={onClose}
+          className="absolute top-2.5 right-2.5 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm text-xl font-bold text-neutral-950 transition-colors hover:bg-neutral-100 active:bg-neutral-200 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:active:bg-neutral-700"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
 
-          <button
-            type="button"
-            aria-label="Close results dialog"
-            onClick={onClose}
-            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[1px] border border-neutral-900 text-lg font-bold text-neutral-950 transition-colors hover:bg-neutral-100 active:bg-neutral-200 dark:border-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:active:bg-neutral-700"
+        <div className="flex flex-col items-center text-center">
+          <p
+            id="gameover-modal-status"
+            className="text-xs font-bold text-neutral-700 dark:text-neutral-300"
           >
-            <span aria-hidden="true">×</span>
-          </button>
-        </div>
+            {statusSummary}
+          </p>
 
-        <div className="mt-4 flex items-center gap-3.5 rounded-[1px] border border-neutral-300 bg-neutral-100/80 p-3 dark:border-neutral-700 dark:bg-neutral-900/70">
           <Image
             src={target.avatarUrl}
             alt={target.username}
-            width={80}
-            height={80}
-            sizes="80px"
-            className="h-20 w-20 shrink-0 rounded-[1px] border-2 border-neutral-950 object-cover dark:border-neutral-300"
+            width={112}
+            height={112}
+            sizes="112px"
+            className="mt-3.5 h-28 w-28 rounded-sm border-2 border-neutral-950 object-cover dark:border-neutral-300"
           />
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-lg font-extrabold text-neutral-950 dark:text-neutral-50">
-              {target.username}
-            </p>
-            <p className="mt-1 flex items-center gap-2 text-sm font-medium text-neutral-950 dark:text-neutral-200">
-              <span aria-hidden="true" className={`${flagClass} rounded-[1px]`} />
-              <span className="truncate">{target.countryName}</span>
-            </p>
-            <p className="mt-1 truncate text-xs font-semibold text-neutral-900 dark:text-neutral-300">
-              Peak #{target.peakRank} · {target.playstyle}
-            </p>
+
+          <h2
+            id="gameover-modal-title"
+            className="mt-3.5 max-w-full truncate font-title text-2xl font-black tracking-tight text-neutral-950 dark:text-neutral-50"
+          >
+            {target.username}
+          </h2>
+
+          <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm font-bold text-neutral-800 dark:text-neutral-200">
+            <span>Peak #{target.peakRank}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                title={target.countryName}
+                className={`${flagClass} rounded-xs shadow-sm shadow-black/25`}
+              />
+              <span>{target.countryName}</span>
+            </span>
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-4 rounded-[1px] border border-neutral-300 px-3.5 py-2.5 dark:border-neutral-700">
-          <span className="whitespace-nowrap text-sm font-semibold text-neutral-950 dark:text-neutral-200">
-            Next player in (UTC)
-          </span>
-          <span className="whitespace-nowrap text-base font-extrabold text-neutral-950 tabular-nums dark:text-white">
+        <div className="mt-6 text-center">
+          <p className="text-base font-bold text-neutral-800 dark:text-neutral-200">
+            Next guess in
+          </p>
+          <p className="mt-1 font-title text-3xl font-black tracking-tight text-neutral-950 tabular-nums dark:text-neutral-50">
             {countdown}
-          </span>
+          </p>
         </div>
 
-        <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
+        <div className="mt-5 grid grid-cols-2 gap-2.5">
           <button
+            ref={shareButtonRef}
             type="button"
             onClick={handleShare}
-            className="min-h-[44px] flex-1 whitespace-nowrap rounded-[1px] bg-[#e00076] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#c20066] active:bg-[#a30056]"
+            className="min-h-[44px] whitespace-nowrap rounded-sm bg-[#e6007a] px-3 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#cc006b] active:bg-[#b3005e]"
           >
-            {copyState === 'copied' ? 'Results copied' : 'Share Results'}
+            {copyState === 'copied' ? 'Result copied' : 'Share Result'}
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] whitespace-nowrap rounded-[1px] border-2 border-neutral-950 bg-white px-4 py-2.5 text-sm font-bold text-neutral-950 transition-colors hover:bg-neutral-100 active:bg-neutral-200 dark:border-neutral-300 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-800 dark:active:bg-neutral-700"
+            className="min-h-[44px] whitespace-nowrap rounded-sm border-2 border-neutral-950 bg-white px-3 py-2.5 text-sm font-bold text-neutral-950 transition-colors hover:bg-neutral-100 active:bg-neutral-200 dark:border-neutral-300 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-800 dark:active:bg-neutral-700"
           >
             View Board
           </button>
         </div>
 
         {copyState === 'error' && (
-          <p role="alert" className="mt-2 text-xs font-semibold text-red-700 dark:text-red-300">
+          <p role="alert" className="mt-2.5 text-center text-xs font-semibold text-red-700 dark:text-red-300">
             Could not access the clipboard in this browser.
           </p>
         )}

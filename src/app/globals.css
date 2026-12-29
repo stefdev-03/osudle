@@ -6,6 +6,9 @@
 @theme inline {
   --font-sans: 'Torus', var(--font-torus-fallback), system-ui, sans-serif;
   --font-title: 'Proxima Nova', var(--font-proxima-fallback), system-ui, sans-serif;
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.125rem;
 }
 
 :root {
@@ -14,14 +17,16 @@
   --surface-card: #ffffff;
   --ink-primary: #111111;
   --ink-muted: #171717;
-  --accent-osu: #e00076;
-  --accent-osu-hover: #c20066;
+  --accent-osu: #e6007a;
+  --accent-osu-hover: #cc006b;
   --tile-correct: #16a34a;
   --tile-partial: #e68a00;
   --tile-incorrect: #dc2626;
   --scrollbar-track: #ece8e0;
   --scrollbar-thumb: #b5afa3;
   --scrollbar-thumb-hover: #827b6e;
+  --bg-motif-neutral: rgba(23, 22, 20, 0.085);
+  --bg-motif-accent: rgba(224, 0, 118, 0.11);
 }
 
 .dark {
@@ -33,6 +38,8 @@
   --scrollbar-track: #16161a;
   --scrollbar-thumb: #3a3a44;
   --scrollbar-thumb-hover: #565666;
+  --bg-motif-neutral: rgba(244, 244, 248, 0.07);
+  --bg-motif-accent: rgba(255, 42, 147, 0.12);
 }
 
 @layer base {
@@ -75,7 +82,7 @@
 
   *::-webkit-scrollbar-thumb {
     background-color: var(--scrollbar-thumb);
-    border-radius: 1px;
+    border-radius: 0.125rem;
   }
 
   *::-webkit-scrollbar-thumb:hover {
@@ -114,9 +121,53 @@
   animation: tile-reveal 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes bg-motif-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(var(--motif-rot-start, 0deg));
+  }
+  10% {
+    opacity: var(--motif-opacity, 0.8);
+  }
+  88% {
+    opacity: var(--motif-opacity, 0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--motif-drift-x, 14vw), calc(-100vh - 220px), 0)
+      rotate(var(--motif-rot-end, 20deg));
+  }
+}
+
+.bg-motion-item {
+  opacity: 0;
+  animation: bg-motif-drift 40s linear infinite;
+}
+
+.reduced-motion .animate-tile-reveal {
+  opacity: 1;
+  animation: none;
+}
+
+.reduced-motion .bg-motion-item {
+  animation: none;
+  opacity: 0;
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  transition-duration: 0.01ms !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-tile-reveal {
+  html:not([data-motion="full"]) .animate-tile-reveal {
     opacity: 1;
     animation: none;
+  }
+
+  html:not([data-motion="full"]) .bg-motion-item {
+    animation: none;
+    opacity: 0;
   }
 }
