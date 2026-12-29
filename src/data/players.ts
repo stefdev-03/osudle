@@ -13,7 +13,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     activeFrom: 2016,
     activeTo: null,
-    playstyle: 'High-BPM DT Aim / All-Rounder',
+    playstyle: 'DT Aim',
   },
   {
     id: 'cookiezi',
@@ -27,7 +27,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     activeFrom: 2009,
     activeTo: 2024,
-    playstyle: 'HDHR Streams / Flow Aim',
+    playstyle: 'HDHR Streams',
   },
   {
     id: 'whitecat',
@@ -41,7 +41,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     activeFrom: 2014,
     activeTo: null,
-    playstyle: 'High-SR Jump Aim / Nomod & HR',
+    playstyle: 'Jump Aim',
   },
   {
     id: 'vaxei',
@@ -55,7 +55,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     activeFrom: 2014,
     activeTo: null,
-    playstyle: 'Tournament All-Rounder / Tech & HR',
+    playstyle: 'Tech & HR',
   },
   {
     id: 'accolibed',
@@ -69,7 +69,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     activeFrom: 2016,
     activeTo: null,
-    playstyle: 'DT Speed / Flow Aim',
+    playstyle: 'DT Speed',
   },
   {
     id: 'aetrna',
@@ -83,7 +83,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 2,
     activeFrom: 2015,
     activeTo: 2023,
-    playstyle: 'Ultra-High-BPM DT Speed / Streams',
+    playstyle: 'DT Streams',
   },
   {
     id: 'lifeline',
@@ -97,7 +97,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 2,
     activeFrom: 2017,
     activeTo: null,
-    playstyle: 'High-AR DT Aim & Speed',
+    playstyle: 'DT Aim & Speed',
   },
   {
     id: 'ninerik',
@@ -111,7 +111,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 2,
     activeFrom: 2017,
     activeTo: null,
-    playstyle: 'High-Accuracy DT Speed / Mouse',
+    playstyle: 'Speed & Acc',
   },
   {
     id: 'ivaxa',
@@ -125,7 +125,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 2,
     activeFrom: 2020,
     activeTo: null,
-    playstyle: 'Vibro Speed / High-BPM Mouse DT',
+    playstyle: 'Vibro Speed',
   },
   {
     id: 'gnahus',
@@ -139,7 +139,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 4,
     activeFrom: 2018,
     activeTo: null,
-    playstyle: 'High-BPM DT Aim',
+    playstyle: 'DT Jumps',
   },
   {
     id: 'maliszewski',
@@ -153,7 +153,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 8,
     activeFrom: 2018,
     activeTo: null,
-    playstyle: 'HD Specialist / Tournament All-Rounder',
+    playstyle: 'HD Tech',
   },
   {
     id: 'rafis',
@@ -167,7 +167,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     activeFrom: 2013,
     activeTo: null,
-    playstyle: 'HDDT Speed & Classic High-AR',
+    playstyle: 'HDDT',
   },
   {
     id: 'flyingtuna',
@@ -181,7 +181,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     activeFrom: 2016,
     activeTo: null,
-    playstyle: 'Cross-Screen Jumps / Tournament Tech',
+    playstyle: 'Jumps & Tech',
   },
   {
     id: 'angelsim',
@@ -195,7 +195,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     activeFrom: 2012,
     activeTo: 2019,
-    playstyle: 'Classic Mouse Aim / HDDT',
+    playstyle: 'HDDT Aim',
   },
   {
     id: 'mathi',
@@ -209,7 +209,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     activeFrom: 2014,
     activeTo: null,
-    playstyle: 'HDDT Accuracy & Finger Control',
+    playstyle: 'HDDT Acc',
   },
   {
     id: 'idke',
@@ -223,7 +223,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     activeFrom: 2014,
     activeTo: 2020,
-    playstyle: 'HR Spaced Streams / Consistency',
+    playstyle: 'HR Streams',
   },
   {
     id: 'btmc',
@@ -237,7 +237,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 40,
     activeFrom: 2013,
     activeTo: null,
-    playstyle: 'HR Streams / Stamina',
+    playstyle: 'Long Streams',
   },
   {
     id: 'ryuk',
@@ -251,7 +251,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     activeFrom: 2015,
     activeTo: null,
-    playstyle: 'HDDT Speed & Finger Control',
+    playstyle: 'HDDT Speed',
   },
   {
     id: 'xootynator',
@@ -265,7 +265,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 5,
     activeFrom: 2013,
     activeTo: null,
-    playstyle: 'HDHR Consistency / Full-Area Tablet',
+    playstyle: 'HDHR Aim',
   },
   {
     id: 'fgsky',
@@ -279,7 +279,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 14,
     activeFrom: 2014,
     activeTo: null,
-    playstyle: '4-Mod Flashlight / Pillow Mouse',
+    playstyle: 'Flashlight',
   },
   {
     id: 'chicony',
@@ -293,7 +293,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 5,
     activeFrom: 2014,
     activeTo: null,
-    playstyle: 'Mouse DT Aim & Speed',
+    playstyle: 'DT Aim',
   },
   {
     id: 'freedomdiver',
@@ -307,6 +307,6 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 17,
     activeFrom: 2014,
     activeTo: 2019,
-    playstyle: 'Touchscreen High-SR Jumps',
+    playstyle: 'Jumps',
   },
 ];

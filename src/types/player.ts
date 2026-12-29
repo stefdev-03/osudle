@@ -63,6 +63,7 @@ export interface GuessResponse {
 export type GameStatus = 'playing' | 'won' | 'lost';
 
 export interface StoredGameState {
+  schemaVersion?: number;
   guesses: EvaluatedGuess[];
   status: GameStatus;
   hintRevealed: boolean;

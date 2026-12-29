@@ -1,16 +1,30 @@
 @import "tailwindcss";
 @import "flag-icons/css/flag-icons.min.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-literata), Georgia, serif;
+  --font-serif: var(--font-literata), Georgia, serif;
+}
+
 :root {
   --surface-page: #f4f1ec;
   --surface-card: #ffffff;
-  --ink-primary: #171717;
-  --ink-muted: #525252;
-  --accent-osu: #c8195b;
-  --accent-osu-hover: #a6144b;
-  --tile-correct: #1f7a38;
-  --tile-partial: #b45309;
-  --tile-incorrect: #c92a2a;
+  --ink-primary: #111111;
+  --ink-muted: #171717;
+  --accent-osu: #e00076;
+  --accent-osu-hover: #c20066;
+  --tile-correct: #16a34a;
+  --tile-partial: #e68a00;
+  --tile-incorrect: #dc2626;
+}
+
+.dark {
+  --surface-page: #121215;
+  --surface-card: #1c1c21;
+  --ink-primary: #f5f5f5;
+  --ink-muted: #d4d4d8;
 }
 
 @layer base {

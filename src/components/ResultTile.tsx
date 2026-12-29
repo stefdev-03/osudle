@@ -13,9 +13,9 @@ export interface ResultTileProps {
 }
 
 const STATUS_BG: Record<CellStatus, string> = {
-  correct: 'bg-[#1f7a38] border-[#155a28]',
-  partial: 'bg-[#b45309] border-[#8a3e06]',
-  incorrect: 'bg-[#c92a2a] border-[#9b1e1e]',
+  correct: 'bg-[#16a34a] border-[#117a37]',
+  partial: 'bg-[#e68a00] border-[#b86d00]',
+  incorrect: 'bg-[#dc2626] border-[#a81818]',
 };
 
 export function ResultTile({
@@ -34,7 +34,7 @@ export function ResultTile({
       aria-label={ariaLabel}
       style={animate ? { animationDelay: `${revealIndex * 120}ms` } : undefined}
       className={[
-        'relative flex aspect-square min-h-[84px] w-full items-center justify-center overflow-hidden rounded-lg border-2 p-2 text-center text-white select-none',
+        'relative flex aspect-square min-h-[84px] w-full items-center justify-center overflow-hidden rounded-lg border-2 px-1.5 py-2 text-center text-white select-none',
         STATUS_BG[status],
         animate ? 'animate-tile-reveal' : '',
       ].join(' ')}
@@ -52,7 +52,7 @@ export function ResultTile({
           )}
         </svg>
       )}
-      <div className="relative z-10 flex w-full min-w-0 flex-col items-center justify-center gap-1 font-bold leading-tight">
+      <div className="relative z-10 flex w-full min-w-0 flex-col items-center justify-center gap-1 font-bold leading-tight drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]">
         {children}
       </div>
     </div>

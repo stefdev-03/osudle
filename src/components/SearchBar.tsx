@@ -166,7 +166,7 @@ export function SearchBar({
     <div ref={containerRef} className="relative mx-auto w-full max-w-md">
       <label
         htmlFor={inputId}
-        className="mb-1.5 block text-sm font-semibold text-neutral-800"
+        className="mb-1.5 block text-sm font-bold text-neutral-950 dark:text-neutral-100"
       >
         Guess an osu! player
       </label>
@@ -202,7 +202,7 @@ export function SearchBar({
             }
           }}
           onKeyDown={handleKeyDown}
-          className="min-h-[46px] w-full rounded-lg border-2 border-neutral-900 bg-white px-4 py-2.5 text-base text-neutral-900 placeholder:text-neutral-500 transition-colors hover:border-neutral-700 disabled:border-neutral-300 disabled:bg-neutral-100 disabled:text-neutral-500"
+          className="min-h-[46px] w-full rounded-lg border-2 border-neutral-950 bg-white px-4 py-2.5 text-base text-neutral-950 placeholder:text-neutral-800/80 transition-colors hover:border-neutral-800 disabled:border-neutral-400 disabled:bg-neutral-200/70 disabled:text-neutral-950 dark:border-neutral-400 dark:bg-[#1c1c21] dark:text-neutral-50 dark:placeholder:text-neutral-400 dark:hover:border-neutral-200 dark:disabled:border-neutral-700 dark:disabled:bg-neutral-900 dark:disabled:text-neutral-400"
         />
 
         {query && !isLocked && (
@@ -213,7 +213,7 @@ export function SearchBar({
               setQuery('');
               inputRef.current?.focus();
             }}
-            className="absolute right-1.5 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-sm font-semibold text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 active:bg-neutral-200"
+            className="absolute right-1.5 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md text-sm font-bold text-neutral-950 hover:bg-neutral-100 active:bg-neutral-200 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:active:bg-neutral-700"
           >
             <span aria-hidden="true">×</span>
           </button>
@@ -221,23 +221,23 @@ export function SearchBar({
       </div>
 
       {isOpen && !isLocked && (
-        <div className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-lg border-2 border-neutral-900 bg-white shadow-lg">
+        <div className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-lg border-2 border-neutral-950 bg-white shadow-lg dark:border-neutral-400 dark:bg-[#1c1c21]">
           {isLoading ? (
             <div
               role="status"
-              className="px-4 py-3 text-sm font-medium text-neutral-600"
+              className="px-4 py-3 text-sm font-semibold text-neutral-950 dark:text-neutral-200"
             >
               Searching players...
             </div>
           ) : errorMessage ? (
             <div
               role="alert"
-              className="px-4 py-3 text-sm font-medium text-red-700"
+              className="px-4 py-3 text-sm font-semibold text-red-700 dark:text-red-300"
             >
               {errorMessage}
             </div>
           ) : results.length === 0 ? (
-            <div className="px-4 py-3 text-sm text-neutral-600">
+            <div className="px-4 py-3 text-sm font-medium text-neutral-950 dark:text-neutral-200">
               {query.trim()
                 ? `No players match "${query.trim()}".`
                 : 'No unguessed players remaining.'}
@@ -247,7 +247,7 @@ export function SearchBar({
               id={listboxId}
               role="listbox"
               aria-label="Matching osu! players"
-              className="max-h-72 overflow-y-auto divide-y divide-neutral-200"
+              className="max-h-72 overflow-y-auto divide-y divide-neutral-200 dark:divide-neutral-800"
             >
               {results.map((player, index) => {
                 const isHighlighted = index === highlightedIndex;
@@ -258,7 +258,9 @@ export function SearchBar({
                     role="option"
                     aria-selected={isHighlighted}
                     className={
-                      isHighlighted ? 'bg-[#fdf2f7]' : 'bg-white'
+                      isHighlighted
+                        ? 'bg-[#fdf2f7] dark:bg-[#3a1626]'
+                        : 'bg-white dark:bg-[#1c1c21]'
                     }
                   >
                     <button
@@ -267,7 +269,7 @@ export function SearchBar({
                       onMouseEnter={() => setHighlightedIndex(index)}
                       onMouseDown={(event) => event.preventDefault()}
                       onClick={() => selectPlayer(player)}
-                      className="flex min-h-[52px] w-full items-center gap-3 px-3 py-2 text-left transition-colors hover:bg-[#fdf2f7] active:bg-[#fce7f1]"
+                      className="flex min-h-[52px] w-full items-center gap-3 px-3 py-2 text-left transition-colors hover:bg-[#fdf2f7] active:bg-[#fce7f1] dark:hover:bg-[#3a1626] dark:active:bg-[#4c1c32]"
                     >
                       <Image
                         src={player.avatarUrl}
@@ -275,13 +277,13 @@ export function SearchBar({
                         width={40}
                         height={40}
                         sizes="40px"
-                        className="h-10 w-10 shrink-0 rounded-md border border-neutral-300 object-cover"
+                        className="h-10 w-10 shrink-0 rounded-md border border-neutral-300 object-cover dark:border-neutral-700"
                       />
-                      <span className="min-w-0 flex-1 truncate text-sm font-semibold text-neutral-900">
+                      <span className="min-w-0 flex-1 truncate text-sm font-bold text-neutral-950 dark:text-neutral-50">
                         {player.username}
                       </span>
                       {isHighlighted && (
-                        <span className="shrink-0 text-xs font-semibold text-[#c8195b]">
+                        <span className="shrink-0 whitespace-nowrap text-xs font-bold text-[#e00076] dark:text-[#ff4da6]">
                           Enter
                         </span>
                       )}

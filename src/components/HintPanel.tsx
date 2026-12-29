@@ -24,31 +24,42 @@ export function HintPanel({
   return (
     <section
       aria-label="Attempts and playstyle hint"
-      className="mx-auto flex w-full max-w-md flex-col gap-3 rounded-xl border border-neutral-300 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+      className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-xl border border-neutral-900 bg-white px-4 py-2 dark:border-neutral-700 dark:bg-[#1c1c21]"
     >
-      <div className="flex items-baseline gap-2">
-        <span className="text-sm font-semibold text-neutral-700">Attempts:</span>
-        <span className="text-base font-bold text-neutral-900 tabular-nums">
+      <div className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap">
+        <span className="text-sm font-semibold text-neutral-950 dark:text-neutral-200">
+          Attempts:
+        </span>
+        <span className="text-base font-bold text-neutral-950 tabular-nums dark:text-white">
           {attemptsUsed} / {maxAttempts}
         </span>
       </div>
 
-      <div className="min-w-0">
+      <span
+        aria-hidden="true"
+        className="hidden h-5 w-px bg-neutral-300 sm:block dark:bg-neutral-700"
+      />
+
+      <div className="flex shrink-0 items-center">
         {hintRevealed && hintText ? (
-          <div className="rounded-lg border border-neutral-900 bg-neutral-100 px-3 py-2 text-sm">
-            <span className="font-semibold text-neutral-700">Playstyle: </span>
-            <span className="font-bold text-neutral-900">{hintText}</span>
+          <div className="flex items-baseline gap-1.5 whitespace-nowrap text-sm">
+            <span className="font-semibold text-neutral-950 dark:text-neutral-200">
+              Playstyle:
+            </span>
+            <span className="font-bold text-neutral-950 dark:text-white">
+              {hintText}
+            </span>
           </div>
         ) : hintUnlocked ? (
           <button
             type="button"
             onClick={onRevealHint}
-            className="min-h-[44px] w-full rounded-lg border-2 border-neutral-900 bg-white px-4 py-2 text-sm font-bold text-neutral-900 transition-colors hover:bg-neutral-900 hover:text-white active:bg-neutral-800 sm:w-auto"
+            className="min-h-[44px] whitespace-nowrap rounded-lg border-2 border-neutral-950 bg-white px-3.5 py-2 text-sm font-bold text-neutral-950 transition-colors hover:bg-neutral-950 hover:text-white active:bg-neutral-800 dark:border-neutral-300 dark:bg-neutral-900 dark:text-neutral-50 dark:hover:bg-neutral-100 dark:hover:text-neutral-950"
           >
             Show Hint
           </button>
         ) : (
-          <p className="text-xs font-medium text-neutral-600">
+          <p className="whitespace-nowrap text-xs font-semibold text-neutral-900 dark:text-neutral-300">
             Playstyle hint unlocks in {guessesUntilHint}{' '}
             {guessesUntilHint === 1 ? 'guess' : 'guesses'}
           </p>
