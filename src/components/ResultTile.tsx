@@ -34,7 +34,7 @@ export function ResultTile({
       aria-label={ariaLabel}
       style={animate ? { animationDelay: `${revealIndex * 120}ms` } : undefined}
       className={[
-        'relative flex aspect-square min-h-[84px] w-full items-center justify-center overflow-hidden rounded-sm border-2 border-neutral-950 px-1.5 py-2 text-center text-white select-none dark:border-white',
+        'relative flex aspect-square min-h-[68px] w-full items-center justify-center overflow-hidden rounded-sm border-2 border-neutral-950 px-1 py-1.5 text-center text-white select-none dark:border-white',
         STATUS_BG[status],
         animate ? 'animate-tile-reveal' : '',
       ].join(' ')}

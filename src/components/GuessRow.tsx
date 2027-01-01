@@ -29,7 +29,7 @@ export function GuessRow({ guess, animate = true }: GuessRowProps) {
   return (
     <div
       role="row"
-      className="grid grid-cols-6 gap-2.5 px-3 py-2"
+      className="grid grid-cols-6 gap-1.5 px-2.5 py-1.5"
     >
       <div
         role="cell"
@@ -37,7 +37,7 @@ export function GuessRow({ guess, animate = true }: GuessRowProps) {
         title={player.username}
         style={animate ? { animationDelay: '0ms' } : undefined}
         className={[
-          'relative aspect-square min-h-[84px] w-full overflow-hidden rounded-sm border-2 border-neutral-950 bg-neutral-200 dark:border-white dark:bg-neutral-800',
+          'relative aspect-square min-h-[68px] w-full overflow-hidden rounded-sm border-2 border-neutral-950 bg-neutral-200 dark:border-white dark:bg-neutral-800',
           animate ? 'animate-tile-reveal' : '',
         ].join(' ')}
       >
@@ -46,10 +46,10 @@ export function GuessRow({ guess, animate = true }: GuessRowProps) {
           alt={player.username}
           width={140}
           height={140}
-          sizes="140px"
+          sizes="(max-width: 640px) 72px, 84px"
           className="h-full w-full object-cover"
         />
-        <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate bg-neutral-950/85 px-1.5 py-0.5 text-center text-xs font-bold text-white">
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 truncate bg-neutral-950/85 px-1 py-0.5 text-center text-[10px] font-bold text-white sm:text-[11px]">
           {player.username}
         </span>
       </div>
@@ -62,9 +62,11 @@ export function GuessRow({ guess, animate = true }: GuessRowProps) {
       >
         <span
           aria-hidden="true"
-          className={`${flagClass} rounded-xs text-2xl shadow-[0_2px_6px_rgba(0,0,0,0.45)]`}
+          className={`${flagClass} rounded-xs text-lg shadow-[0_2px_6px_rgba(0,0,0,0.45)] sm:text-xl`}
         />
-        <span className="whitespace-nowrap text-xs tracking-wide">{player.countryCode}</span>
+        <span className="whitespace-nowrap text-[10px] tracking-wide sm:text-[11px]">
+          {player.countryCode}
+        </span>
       </ResultTile>
 
       <ResultTile
@@ -73,8 +75,12 @@ export function GuessRow({ guess, animate = true }: GuessRowProps) {
         animate={animate}
         ariaLabel={`Devices ${devicesText}: ${statusWord(statuses.devices)}`}
       >
-        <span className="w-full whitespace-nowrap text-[10px] leading-tight sm:text-[11px]">
-          {devicesText}
+        <span className="flex w-full flex-col items-center justify-center text-[10px] leading-tight sm:text-[11px]">
+          {player.devices.map((device) => (
+            <span key={device} className="max-w-full truncate">
+              {device}
+            </span>
+          ))}
         </span>
       </ResultTile>
 
@@ -85,7 +91,7 @@ export function GuessRow({ guess, animate = true }: GuessRowProps) {
         animate={animate}
         ariaLabel={`Top play ${player.topPlayPp}pp: ${statusWord(statuses.topPlayPp)}${directionWord(directions.topPlayPp, 'higher pp', 'lower pp')}`}
       >
-        <span className="whitespace-nowrap text-sm tabular-nums sm:text-base">
+        <span className="whitespace-nowrap text-xs tabular-nums sm:text-[13px]">
           {player.topPlayPp}pp
         </span>
       </ResultTile>
@@ -97,7 +103,9 @@ export function GuessRow({ guess, animate = true }: GuessRowProps) {
         animate={animate}
         ariaLabel={`Peak rank #${player.peakRank}: ${statusWord(statuses.peakRank)}${directionWord(directions.peakRank, 'higher rank (closer to #1)', 'lower rank')}`}
       >
-        <span className="whitespace-nowrap text-base sm:text-lg">#{player.peakRank}</span>
+        <span className="whitespace-nowrap text-sm tabular-nums sm:text-base">
+          #{player.peakRank}
+        </span>
       </ResultTile>
 
       <ResultTile
@@ -107,7 +115,7 @@ export function GuessRow({ guess, animate = true }: GuessRowProps) {
         animate={animate}
         ariaLabel={`Registered account ${player.registeredYear}: ${statusWord(statuses.registeredYear)}${directionWord(directions.registeredYear, 'registered in a later year', 'registered in an earlier year')}`}
       >
-        <span className="whitespace-nowrap text-base tabular-nums sm:text-lg">
+        <span className="whitespace-nowrap text-sm tabular-nums sm:text-base">
           {player.registeredYear}
         </span>
       </ResultTile>
