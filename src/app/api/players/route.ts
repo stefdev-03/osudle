@@ -4,7 +4,18 @@ import type { PlayerPreview } from '@/types/player';
 
 export const dynamic = 'force-dynamic';
 
-const MAX_RESULTS = 8;
+const ALPHABETICAL_COLLATOR = new Intl.Collator('en', {
+  sensitivity: 'base',
+  ignorePunctuation: true,
+});
+
+function compareUsernames(a: string, b: string): number {
+  const primary = ALPHABETICAL_COLLATOR.compare(a, b);
+  if (primary !== 0) {
+    return primary;
+  }
+  return a.localeCompare(b, 'en');
+}
 
 export function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
@@ -36,24 +47,24 @@ export function GET(request: NextRequest) {
     );
   });
 
-  if (query) {
-    candidates.sort((a, b) => {
+  candidates.sort((a, b) => {
+    if (query) {
       const aStarts = a.username.toLowerCase().startsWith(query) ? 0 : 1;
       const bStarts = b.username.toLowerCase().startsWith(query) ? 0 : 1;
       if (aStarts !== bStarts) {
         return aStarts - bStarts;
       }
-      return a.username.localeCompare(b.username);
-    });
-  }
+    }
+    return compareUsernames(a.username, b.username);
+  });
 
-  const results: PlayerPreview[] = candidates
-    .slice(0, MAX_RESULTS)
-    .map(({ id, username, avatarUrl }) => ({
+  const results: PlayerPreview[] = candidates.map(
+    ({ id, username, avatarUrl }) => ({
       id,
       username,
       avatarUrl,
-    }));
+    }),
+  );
 
   return NextResponse.json(results);
 }

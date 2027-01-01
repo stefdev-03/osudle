@@ -27,6 +27,9 @@ export function SearchBar({
 
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listboxRef = useRef<HTMLUListElement>(null);
+  const optionRefs = useRef<Array<HTMLLIElement | null>>([]);
+  const keyboardNavigatingRef = useRef(false);
   const inputId = useId();
   const listboxId = useId();
 
@@ -62,7 +65,11 @@ export function SearchBar({
 
         const data = (await response.json()) as PlayerPreview[];
         setResults(data);
+        keyboardNavigatingRef.current = false;
         setHighlightedIndex(data.length > 0 ? 0 : -1);
+        if (listboxRef.current) {
+          listboxRef.current.scrollTop = 0;
+        }
       } catch (err) {
         if (controller.signal.aborted) {
           return;
@@ -83,6 +90,14 @@ export function SearchBar({
       controller.abort();
     };
   }, [query, excludedKey, isOpen, isLocked]);
+
+  useEffect(() => {
+    if (!isOpen || !keyboardNavigatingRef.current || highlightedIndex < 0) {
+      return;
+    }
+    optionRefs.current[highlightedIndex]?.scrollIntoView({ block: 'nearest' });
+    keyboardNavigatingRef.current = false;
+  }, [highlightedIndex, isOpen]);
 
   useEffect(() => {
     function handleOutsidePointer(event: MouseEvent) {
@@ -128,6 +143,7 @@ export function SearchBar({
         return;
       }
       if (results.length > 0) {
+        keyboardNavigatingRef.current = true;
         setHighlightedIndex((prev) => (prev + 1) % results.length);
       }
       return;
@@ -140,6 +156,7 @@ export function SearchBar({
         return;
       }
       if (results.length > 0) {
+        keyboardNavigatingRef.current = true;
         setHighlightedIndex((prev) =>
           prev <= 0 ? results.length - 1 : prev - 1,
         );
@@ -240,16 +257,20 @@ export function SearchBar({
             </div>
           ) : (
             <ul
+              ref={listboxRef}
               id={listboxId}
               role="listbox"
               aria-label="Matching osu! players"
-              className="max-h-72 overflow-y-auto divide-y divide-neutral-200 dark:divide-neutral-800"
+              className="max-h-[284px] overflow-y-auto overscroll-contain divide-y divide-neutral-200 dark:divide-neutral-800"
             >
               {results.map((player, index) => {
                 const isHighlighted = index === highlightedIndex;
                 return (
                   <li
                     key={player.id}
+                    ref={(el) => {
+                      optionRefs.current[index] = el;
+                    }}
                     id={`${listboxId}-option-${player.id}`}
                     role="option"
                     aria-selected={isHighlighted}
@@ -262,7 +283,10 @@ export function SearchBar({
                     <button
                       type="button"
                       tabIndex={-1}
-                      onMouseEnter={() => setHighlightedIndex(index)}
+                      onMouseEnter={() => {
+                        keyboardNavigatingRef.current = false;
+                        setHighlightedIndex(index);
+                      }}
                       onMouseDown={(event) => event.preventDefault()}
                       onClick={() => selectPlayer(player)}
                       className="flex min-h-[52px] w-full items-center gap-3 px-3 py-2 text-left transition-colors hover:bg-[#fdf2f7] active:bg-[#fce7f1] dark:hover:bg-[#3a1626] dark:active:bg-[#4c1c32]"
