@@ -14,7 +14,7 @@ const COLUMNS = [
   'Devices',
   'Top Play',
   'Peak Rank',
-  'Registered Account',
+  'Registered',
 ] as const;
 
 export function GuessTable({ guesses, latestGuessId }: GuessTableProps) {

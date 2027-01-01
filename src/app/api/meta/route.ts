@@ -1,5 +1,9 @@
 import { NextResponse } from 'next/server';
-import { HINT_THRESHOLD, MAX_ATTEMPTS } from '@/lib/config';
+import {
+  HINT_THRESHOLD,
+  MAX_ATTEMPTS,
+  SECOND_HINT_THRESHOLD,
+} from '@/lib/config';
 import { getUtcDateString } from '@/lib/daily';
 import type { MetaResponse } from '@/types/player';
 
@@ -10,6 +14,7 @@ export function GET() {
     date: getUtcDateString(),
     maxAttempts: MAX_ATTEMPTS,
     hintThreshold: HINT_THRESHOLD,
+    secondHintThreshold: SECOND_HINT_THRESHOLD,
   };
 
   return NextResponse.json(payload);

@@ -16,7 +16,7 @@ import type {
   StoredGameState,
 } from '@/types/player';
 
-const STORAGE_SCHEMA_VERSION = 7;
+const STORAGE_SCHEMA_VERSION = 8;
 
 function storageKeyForDate(date: string): string {
   return `osudle-${date}`;
@@ -43,6 +43,9 @@ function readStoredState(date: string): StoredGameState | null {
       status,
       hintRevealed: Boolean(parsed.hintRevealed),
       hintText: typeof parsed.hintText === 'string' ? parsed.hintText : null,
+      secondHintRevealed: Boolean(parsed.secondHintRevealed),
+      secondHintText:
+        typeof parsed.secondHintText === 'string' ? parsed.secondHintText : null,
       targetReveal: parsed.targetReveal ?? null,
     };
   } catch {
@@ -71,6 +74,8 @@ export function OsudleGame() {
   const [status, setStatus] = useState<GameStatus>('playing');
   const [hintRevealed, setHintRevealed] = useState(false);
   const [hintText, setHintText] = useState<string | null>(null);
+  const [secondHintRevealed, setSecondHintRevealed] = useState(false);
+  const [secondHintText, setSecondHintText] = useState<string | null>(null);
   const [targetReveal, setTargetReveal] = useState<OsuPlayer | null>(null);
 
   const [latestGuessId, setLatestGuessId] = useState<string | null>(null);
@@ -101,6 +106,8 @@ export function OsudleGame() {
           setStatus(saved.status);
           setHintRevealed(saved.hintRevealed);
           setHintText(saved.hintText);
+          setSecondHintRevealed(saved.secondHintRevealed);
+          setSecondHintText(saved.secondHintText);
           setTargetReveal(saved.targetReveal);
           setLatestGuessId(null);
           setModalOpen(saved.status !== 'playing' && saved.targetReveal !== null);
@@ -109,6 +116,8 @@ export function OsudleGame() {
           setStatus('playing');
           setHintRevealed(false);
           setHintText(null);
+          setSecondHintRevealed(false);
+          setSecondHintText(null);
           setTargetReveal(null);
           setLatestGuessId(null);
           setModalOpen(false);
@@ -176,11 +185,14 @@ export function OsudleGame() {
           ? 'lost'
           : 'playing';
       const nextHintText = data.hint?.playstyle ?? hintText;
+      const nextSecondHintText =
+        data.secondHint?.signatureMap ?? secondHintText;
       const nextTargetReveal = data.revealTarget ?? targetReveal;
 
       setGuesses(nextGuesses);
       setStatus(nextStatus);
       setHintText(nextHintText);
+      setSecondHintText(nextSecondHintText);
       setTargetReveal(nextTargetReveal);
       setLatestGuessId(data.guess.player.id);
 
@@ -189,6 +201,8 @@ export function OsudleGame() {
         status: nextStatus,
         hintRevealed,
         hintText: nextHintText,
+        secondHintRevealed,
+        secondHintText: nextSecondHintText,
         targetReveal: nextTargetReveal,
       });
 
@@ -211,6 +225,22 @@ export function OsudleGame() {
       status,
       hintRevealed: true,
       hintText,
+      secondHintRevealed,
+      secondHintText,
+      targetReveal,
+    });
+  }
+
+  function handleRevealSecondHint() {
+    if (!meta || !secondHintText) return;
+    setSecondHintRevealed(true);
+    writeStoredState(meta.date, {
+      guesses,
+      status,
+      hintRevealed,
+      hintText,
+      secondHintRevealed: true,
+      secondHintText,
       targetReveal,
     });
   }
@@ -247,6 +277,8 @@ export function OsudleGame() {
   }
 
   const hintUnlocked = guesses.length >= meta.hintThreshold && hintText !== null;
+  const secondHintUnlocked =
+    guesses.length >= meta.secondHintThreshold && secondHintText !== null;
 
   return (
     <>
@@ -259,6 +291,11 @@ export function OsudleGame() {
           hintRevealed={hintRevealed}
           hintText={hintText}
           onRevealHint={handleRevealHint}
+          secondHintThreshold={meta.secondHintThreshold}
+          secondHintUnlocked={secondHintUnlocked}
+          secondHintRevealed={secondHintRevealed}
+          secondHintText={secondHintText}
+          onRevealSecondHint={handleRevealSecondHint}
         />
 
         <SearchBar

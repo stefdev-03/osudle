@@ -13,6 +13,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     registeredYear: 2016,
     playstyle: 'DT Aim',
+    signatureMap: 'MariannE (+HDDT)',
   },
   {
     id: 'cookiezi',
@@ -26,6 +27,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     registeredYear: 2009,
     playstyle: 'HDHR Streams',
+    signatureMap: 'FREEDOM DiVE (+HDHR)',
   },
   {
     id: 'whitecat',
@@ -39,6 +41,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     registeredYear: 2014,
     playstyle: 'Jump Aim',
+    signatureMap: 'Galaxy Collapse (+HR)',
   },
   {
     id: 'vaxei',
@@ -52,6 +55,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     registeredYear: 2014,
     playstyle: 'Tech & HR',
+    signatureMap: 'Tsukinami (+HDDT)',
   },
   {
     id: 'accolibed',
@@ -65,6 +69,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     registeredYear: 2016,
     playstyle: 'DT Speed',
+    signatureMap: 'Sidetracked Day (+HDDT)',
   },
   {
     id: 'aetrna',
@@ -78,6 +83,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 2,
     registeredYear: 2015,
     playstyle: 'DT Streams',
+    signatureMap: 'Ascension to Heaven (+HDDTHR)',
   },
   {
     id: 'lifeline',
@@ -91,6 +97,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 2,
     registeredYear: 2017,
     playstyle: 'DT Aim & Speed',
+    signatureMap: "L'erisia (Primary Logic) (+HDDT)",
   },
   {
     id: 'ninerik',
@@ -104,6 +111,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 2,
     registeredYear: 2017,
     playstyle: 'Speed & Acc',
+    signatureMap: 'Slider (+HDNC)',
   },
   {
     id: 'ivaxa',
@@ -117,6 +125,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 2,
     registeredYear: 2020,
     playstyle: 'Vibro Speed',
+    signatureMap: 'The Violation (+DT)',
   },
   {
     id: 'gnahus',
@@ -130,6 +139,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 4,
     registeredYear: 2018,
     playstyle: 'DT Jumps',
+    signatureMap: 'Unstoppable (+HDDTHR)',
   },
   {
     id: 'maliszewski',
@@ -143,6 +153,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 8,
     registeredYear: 2018,
     playstyle: 'HD Tech',
+    signatureMap: 'Astral Empire (+HD)',
   },
   {
     id: 'rafis',
@@ -156,6 +167,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     registeredYear: 2013,
     playstyle: 'HDDT',
+    signatureMap: 'Necro Fantasia (+HDDT)',
   },
   {
     id: 'flyingtuna',
@@ -169,6 +181,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     registeredYear: 2016,
     playstyle: 'Jumps & Tech',
+    signatureMap: 'Burning Star (+HDHR)',
   },
   {
     id: 'angelsim',
@@ -182,6 +195,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     registeredYear: 2012,
     playstyle: 'HDDT Aim',
+    signatureMap: 'Shinsaku no Shiawase wa Kochira! (+HDDT)',
   },
   {
     id: 'mathi',
@@ -195,6 +209,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     registeredYear: 2014,
     playstyle: 'HDDT Acc',
+    signatureMap: 'Kimi no Kioku (+HDDT)',
   },
   {
     id: 'idke',
@@ -208,6 +223,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     registeredYear: 2014,
     playstyle: 'HR Streams',
+    signatureMap: 'Uta (+HR)',
   },
   {
     id: 'btmc',
@@ -221,6 +237,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 40,
     registeredYear: 2013,
     playstyle: 'Long Streams',
+    signatureMap: 'Raise My Sword (+HR)',
   },
   {
     id: 'ryuk',
@@ -234,6 +251,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 1,
     registeredYear: 2015,
     playstyle: 'HDDT Speed',
+    signatureMap: 'Plasma Gun (+HDDT)',
   },
   {
     id: 'xootynator',
@@ -247,6 +265,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 5,
     registeredYear: 2013,
     playstyle: 'HDHR Aim',
+    signatureMap: 'Euphoria (+HD)',
   },
   {
     id: 'fgsky',
@@ -260,6 +279,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 14,
     registeredYear: 2014,
     playstyle: 'Flashlight',
+    signatureMap: 'JUSTadICE (+HDHRDTFL)',
   },
   {
     id: 'chicony',
@@ -273,6 +293,7 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 5,
     registeredYear: 2014,
     playstyle: 'DT Aim',
+    signatureMap: 'Save Me (+DT)',
   },
   {
     id: 'freedomdiver',
@@ -286,5 +307,6 @@ export const PLAYERS: OsuPlayer[] = [
     peakRank: 17,
     registeredYear: 2014,
     playstyle: 'Jumps',
+    signatureMap: 'Yuima-ru*World (+HDNCHR)',
   },
 ];

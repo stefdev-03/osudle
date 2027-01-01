@@ -12,6 +12,7 @@ export interface OsuPlayer {
   peakRank: number;
   registeredYear: number;
   playstyle: string;
+  signatureMap: string;
 }
 
 export type CellStatus = 'correct' | 'partial' | 'incorrect';
@@ -24,7 +25,7 @@ export interface PlayerPreview {
 }
 
 export interface EvaluatedGuess {
-  player: Omit<OsuPlayer, 'aliases' | 'playstyle'>;
+  player: Omit<OsuPlayer, 'aliases' | 'playstyle' | 'signatureMap'>;
   statuses: {
     flag: CellStatus;
     devices: CellStatus;
@@ -43,6 +44,7 @@ export interface MetaResponse {
   date: string;
   maxAttempts: number;
   hintThreshold: number;
+  secondHintThreshold: number;
 }
 
 export interface GuessRequest {
@@ -55,6 +57,8 @@ export interface GuessResponse {
   guess: EvaluatedGuess;
   hintUnlocked: boolean;
   hint: { playstyle: string } | null;
+  secondHintUnlocked: boolean;
+  secondHint: { signatureMap: string } | null;
   revealTarget: OsuPlayer | null;
 }
 
@@ -66,5 +70,7 @@ export interface StoredGameState {
   status: GameStatus;
   hintRevealed: boolean;
   hintText: string | null;
+  secondHintRevealed: boolean;
+  secondHintText: string | null;
   targetReveal: OsuPlayer | null;
 }

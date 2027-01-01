@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PLAYERS } from '@/data/players';
 import { evaluateGuess } from '@/lib/compare';
-import { HINT_THRESHOLD, MAX_ATTEMPTS } from '@/lib/config';
+import {
+  HINT_THRESHOLD,
+  MAX_ATTEMPTS,
+  SECOND_HINT_THRESHOLD,
+} from '@/lib/config';
 import { getDailyTarget } from '@/lib/daily';
 import type { GuessRequest, GuessResponse } from '@/types/player';
 
@@ -44,6 +48,7 @@ export async function POST(request: NextRequest) {
   const isCorrect = guessedPlayer.id === target.id;
   const guess = evaluateGuess(guessedPlayer, target);
   const hintUnlocked = attemptCount >= HINT_THRESHOLD;
+  const secondHintUnlocked = attemptCount >= SECOND_HINT_THRESHOLD;
   const shouldReveal = isCorrect || attemptCount >= MAX_ATTEMPTS;
 
   const payload: GuessResponse = {
@@ -51,6 +56,10 @@ export async function POST(request: NextRequest) {
     guess,
     hintUnlocked,
     hint: hintUnlocked ? { playstyle: target.playstyle } : null,
+    secondHintUnlocked,
+    secondHint: secondHintUnlocked
+      ? { signatureMap: target.signatureMap }
+      : null,
     revealTarget: shouldReveal ? target : null,
   };
 

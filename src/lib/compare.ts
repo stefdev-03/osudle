@@ -70,9 +70,15 @@ export function evaluateGuess(
   guess: OsuPlayer,
   target: OsuPlayer,
 ): EvaluatedGuess {
-  const { aliases: _aliases, playstyle: _playstyle, ...publicPlayer } = guess;
+  const {
+    aliases: _aliases,
+    playstyle: _playstyle,
+    signatureMap: _signatureMap,
+    ...publicPlayer
+  } = guess;
   void _aliases;
   void _playstyle;
+  void _signatureMap;
 
   const topPlayPp = compareTopPlayPp(guess.topPlayPp, target.topPlayPp);
   const peakRank = comparePeakRank(guess.peakRank, target.peakRank);

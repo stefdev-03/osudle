@@ -198,7 +198,7 @@ export function HelpButton() {
                     ▲ means a higher rank (closer to #1), ▼ means a lower rank.
                   </li>
                   <li>
-                    <strong className="font-bold text-neutral-950 dark:text-white">Registered Account:</strong>{' '}
+                    <strong className="font-bold text-neutral-950 dark:text-white">Registered:</strong>{' '}
                     ▲ means registered in a later year (newer account), ▼ means registered in an earlier year (older account).
                   </li>
                 </ul>
@@ -209,7 +209,7 @@ export function HelpButton() {
                   Hints
                 </h3>
                 <p className="leading-relaxed">
-                  After <strong className="font-bold text-neutral-950 dark:text-white">3 tries</strong>, the Playstyle hint unlocks above the search bar. Click it to reveal the player&apos;s signature playstyle.
+                  After <strong className="font-bold text-neutral-950 dark:text-white">4 tries</strong>, the Playstyle hint unlocks above the search bar. After <strong className="font-bold text-neutral-950 dark:text-white">9 tries</strong>, the Signature Map hint unlocks to reveal one of the player&apos;s most famous scores.
                 </p>
               </div>
             </div>

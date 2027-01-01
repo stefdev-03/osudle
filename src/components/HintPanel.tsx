@@ -8,22 +8,77 @@ export interface HintPanelProps {
   hintRevealed: boolean;
   hintText: string | null;
   onRevealHint: () => void;
+  secondHintThreshold: number;
+  secondHintUnlocked: boolean;
+  secondHintRevealed: boolean;
+  secondHintText: string | null;
+  onRevealSecondHint: () => void;
 }
 
-function LockIcon({ className }: { className?: string }) {
+const STREAM_NOTES = [
+  {
+    cx: 67,
+    cy: 22.5,
+    fill: '#dc2626',
+    numeralPath:
+      'M-1.8-1.9C-1.3-2.8-.4-3.1.4-3.1 1.5-3.1 2.1-2.4 2.1-1.6 2.1-.7 1.3-.1 0-.1 1.5-.1 2.2.6 2.2 1.6 2.2 2.5 1.4 3.1.2 3.1-.9 3.1-1.7 2.7-1.9 1.9',
+  },
+  {
+    cx: 44,
+    cy: 14,
+    fill: '#16a34a',
+    numeralPath:
+      'M-1.9-1.6C-1.9-2.7-1-3.1.1-3.1 1.3-3.1 2-2.4 2-1.4 2-.4 1.1.4-2 3.1H2.1',
+  },
+  {
+    cx: 21,
+    cy: 23,
+    fill: '#2563eb',
+    numeralPath: 'M-1.2-1.8.3-3.1v6.2M-1.4 3.1H2',
+  },
+] as const;
+
+function StreamIcon({
+  muted = false,
+  className,
+}: {
+  muted?: boolean;
+  className?: string;
+}) {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className ?? 'h-7 w-7 shrink-0'}
+      viewBox="0 0 88 38"
+      className={[
+        'h-9 w-[84px] shrink-0 transition-all',
+        muted ? 'grayscale opacity-65' : '',
+        className ?? '',
+      ].join(' ')}
     >
-      <rect x="5" y="11" width="14" height="10" rx="2" />
-      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+      {STREAM_NOTES.map((note) => (
+        <g key={note.cx} transform={`translate(${note.cx} ${note.cy})`}>
+          <circle
+            r="10.2"
+            fill={note.fill}
+            stroke="#18181b"
+            strokeWidth={1.3}
+          />
+          <circle
+            r="8.4"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth={1.15}
+          />
+          <path
+            d={note.numeralPath}
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth={0.75}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      ))}
     </svg>
   );
 }
@@ -112,8 +167,14 @@ export function HintPanel({
   hintRevealed,
   hintText,
   onRevealHint,
+  secondHintThreshold,
+  secondHintUnlocked,
+  secondHintRevealed,
+  secondHintText,
+  onRevealSecondHint,
 }: HintPanelProps) {
   const guessesUntilHint = Math.max(0, hintThreshold - attemptsUsed);
+  const guessesUntilSecondHint = Math.max(0, secondHintThreshold - attemptsUsed);
 
   return (
     <section
@@ -166,21 +227,41 @@ export function HintPanel({
           </button>
         )}
 
-        {/* TODO: Wire second hint once hint type and unlock threshold are defined. */}
-        <button
-          type="button"
-          disabled
-          aria-label="Second hint locked. Coming soon."
-          title="Coming soon"
-          className="flex min-h-[104px] flex-col items-center justify-center gap-2.5 rounded-md border border-neutral-300 bg-[#faf8f5] px-3 py-3.5 text-center text-neutral-600 dark:border-neutral-700 dark:bg-[#17171c] dark:text-neutral-400"
-        >
-          <LockIcon className="h-7 w-7 shrink-0 opacity-75" />
-          <span className="text-xs font-bold uppercase leading-snug tracking-[0.02em]">
-            Second Hint
-            <br />
-            Coming Soon
-          </span>
-        </button>
+        {secondHintRevealed && secondHintText ? (
+          <div className="flex min-h-[104px] flex-col items-center justify-center gap-2 rounded-md border-2 border-[#e00076] bg-[#faf8f5] px-3 py-3 text-center dark:border-[#ff4da6] dark:bg-[#17171c]">
+            <StreamIcon />
+            <p className="text-balance text-xs font-extrabold leading-snug text-neutral-950 sm:text-sm dark:text-white">
+              {secondHintText}
+            </p>
+          </div>
+        ) : secondHintUnlocked ? (
+          <button
+            type="button"
+            onClick={onRevealSecondHint}
+            aria-label="Reveal signature map hint"
+            title="Reveal signature map hint"
+            className="flex min-h-[104px] flex-col items-center justify-center gap-2 rounded-md border-2 border-[#e6007a] bg-[#faf8f5] px-3 py-3 text-center text-[#cc006b] transition-colors hover:bg-[#e6007a] hover:text-white active:bg-[#b3005e] dark:border-[#ff4da6] dark:bg-[#17171c] dark:text-[#ff66b2] dark:hover:bg-[#e6007a] dark:hover:text-white dark:active:bg-[#cc006b]"
+          >
+            <StreamIcon />
+            <span className="text-xs font-bold uppercase leading-snug tracking-[0.02em]">
+              Reveal Signature Map
+            </span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            disabled
+            aria-label={`Signature map hint locked. Unlocks in ${guessesUntilSecondHint} ${guessesUntilSecondHint === 1 ? 'try' : 'tries'}.`}
+            title={`Unlocks in ${guessesUntilSecondHint} ${guessesUntilSecondHint === 1 ? 'try' : 'tries'}`}
+            className="flex min-h-[104px] flex-col items-center justify-center gap-2 rounded-md border border-neutral-300 bg-[#faf8f5] px-3 py-3 text-center text-neutral-600 dark:border-neutral-700 dark:bg-[#17171c] dark:text-neutral-400"
+          >
+            <StreamIcon muted />
+            <span className="text-xs font-bold uppercase leading-snug tracking-[0.02em]">
+              Signature Map in {guessesUntilSecondHint}{' '}
+              {guessesUntilSecondHint === 1 ? 'Try' : 'Tries'}
+            </span>
+          </button>
+        )}
       </div>
     </section>
   );

@@ -113,7 +113,7 @@ export function GuessRow({ guess, animate = true }: GuessRowProps) {
         direction={directions.registeredYear}
         revealIndex={5}
         animate={animate}
-        ariaLabel={`Registered account ${player.registeredYear}: ${statusWord(statuses.registeredYear)}${directionWord(directions.registeredYear, 'registered in a later year', 'registered in an earlier year')}`}
+        ariaLabel={`Registered ${player.registeredYear}: ${statusWord(statuses.registeredYear)}${directionWord(directions.registeredYear, 'registered in a later year', 'registered in an earlier year')}`}
       >
         <span className="whitespace-nowrap text-sm tabular-nums sm:text-base">
           {player.registeredYear}
